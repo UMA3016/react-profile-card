@@ -1,25 +1,55 @@
-import logo from './logo.svg';
-import './App.css';
-
+import React, { useState } from "react";
+import UserProfile from "./components/UserProfile";
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+  const [users, setUsers] = useState([
+    {
+      id: 1,
+      name: "John Doe",
+      jobTitle: "Frontend Developer",
+      company: "Google",
+      email: "john@gmail.com",
+      phone: "9876543210",
+    },
+    {
+      id: 2,
+      name: "Alice",
+      jobTitle: "UI Designer",
+      company: "Microsoft",
+      email: "alice@gmail.com",
+      phone: "9123456780",
+    },
+    {
+      id: 3,
+      name: "David",
+      jobTitle: "Backend Developer",
+      company: "Amazon",
+      email: "david@gmail.com",
+      phone: "9000011111",
+    },
+  ]);
+    const deleteUser = (id) => {
+    const filteredUsers = users.filter(
+      (user) => user.id !== id
+    );
+
+    setUsers(filteredUsers);
+  };
+ return (
+    <div>
+<h1>User Profile Cards</h1>
+{users.map((user) => (
+        <UserProfile
+          key={user.id}
+          id={user.id}
+          name={user.name}
+          jobTitle={user.jobTitle}
+          company={user.company}
+          email={user.email}
+          phone={user.phone}
+          onDelete={deleteUser}
+        />
+      ))}
+</div>
   );
 }
-
 export default App;
